@@ -1334,6 +1334,9 @@ identity latexmath:[$i$].
 . Repeatedly read the pending bit for minor interrupt identity
 latexmath:[$i$] at the hart's IMSIC until it is found set.
 
+This sequence assumes that software completes step 6 before starting
+step 1 again for the same identity latexmath:[$i$] at the same interrupt file.
+
 The loops of steps 4 and 6 are expected normally to succeed very
 quickly, often on the first or second attempt. When this sequence is
 complete, all earlier MSIs from the APLIC must also have arrived at the
